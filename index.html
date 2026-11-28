@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>IELTS Question Lab — Tách đề, đáp án & phân tích</title>
+  <meta name="description" content="Công cụ tách câu hỏi và đáp án từ bộ Cambridge IELTS 10–16, phân loại theo dạng câu hỏi và thống kê.">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="glow"></div>
+  <header class="topbar">
+    <div class="brand">
+      <div class="logo">IQ</div>
+      <div>
+        <h1>IELTS Question Lab</h1>
+        <p>Tách đề • Đáp án • Phân loại câu hỏi</p>
+      </div>
+    </div>
+    <div class="top-actions">
+      <span class="badge" id="generatedBadge">Đang tải dữ liệu…</span>
+      <a class="gh-link" href="https://github.com/htkno1/ielts-question-lab" target="_blank" rel="noopener">GitHub ↗</a>
+    </div>
+  </header>
+
+  <nav class="tabs" id="tabs">
+    <button class="tab active" data-tab="overview">Tổng quan</button>
+    <button class="tab" data-tab="questions">Câu hỏi</button>
+    <button class="tab" data-tab="answers">Đáp án</button>
+    <button class="tab" data-tab="writing">Writing mẫu</button>
+  </nav>
+
+  <main>
+    <section class="panel active" id="overview">
+      <div class="kpis" id="kpis"></div>
+      <div class="grid-2">
+        <div class="card">
+          <h2>Số nhóm câu hỏi theo cuốn</h2>
+          <div id="chartBooks" class="chart"></div>
+        </div>
+        <div class="card">
+          <h2>Phân bổ theo kỹ năng</h2>
+          <div id="chartSkills" class="chart"></div>
+        </div>
+      </div>
+      <div class="card">
+        <h2>Phân bổ theo dạng câu hỏi</h2>
+        <div id="chartTypes" class="chart"></div>
+      </div>
+      <div class="card note">
+        <h2>Ghi chú về dữ liệu</h2>
+        <p>Dữ liệu được trích xuất từ 7 file PDF bằng text layer (cuốn 11) và OCR Tesseract (các cuốn còn lại). Các nhóm câu hỏi, đáp án và bài Writing mẫu được tách riêng; dạng câu hỏi được suy luận từ câu chỉ dẫn (“Choose…”, “Complete…”, “TRUE/FALSE/NOT GIVEN”, …).</p>
+        <p>OCR có thể còn sai sót ở ký tự và số thứ tự. Độ phủ đáp án được hiển thị thực tế trong bảng thống kê; vui lòng đối chiếu với PDF gốc khi cần chính xác tuyệt đối.</p>
+      </div>
+    </section>
+
+    <section class="panel" id="questions">
+      <div class="filters">
+        <label>Cuốn <select id="qBook"></select></label>
+        <label>Test <select id="qTest"></select></label>
+        <label>Kỹ năng <select id="qSkill"></select></label>
+        <label>Dạng <select id="qType"></select></label>
+        <label class="grow">Tìm kiếm <input id="qSearch" type="search" placeholder="Từ khóa trong câu hỏi…"></label>
+        <button class="ghost" id="qReset">Reset</button>
+      </div>
+      <p class="result-line" id="qCount"></p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Cuốn</th><th>Test</th><th>Kỹ năng</th><th>Dạng câu hỏi</th><th>Câu</th><th>Đáp án</th><th>Trang</th><th></th></tr></thead>
+          <tbody id="qRows"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="panel" id="answers">
+      <div class="filters">
+        <label>Cuốn <select id="aBook"></select></label>
+        <label>Test <select id="aTest"></select></label>
+        <label>Kỹ năng <select id="aSkill"></select></label>
+        <label class="grow">Tìm đáp án <input id="aSearch" type="search" placeholder="Ví dụ: TRUE, Charlton, conservation…"></label>
+        <button class="ghost" id="aReset">Reset</button>
+      </div>
+      <p class="result-line" id="aCount"></p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Cuốn</th><th>Test</th><th>Kỹ năng</th><th>Phần</th><th>Câu</th><th>Đáp án</th></tr></thead>
+          <tbody id="aRows"></tbody>
+        </table>
+      </div>
+      <button class="more" id="aMore" hidden>Xem thêm</button>
+    </section>
+
+    <section class="panel" id="writing">
+      <p class="result-line" id="wCount"></p>
+      <div class="writing-grid" id="wCards"></div>
+    </section>
+  </main>
+
+  <div class="modal" id="modal" hidden>
+    <div class="modal-backdrop" data-close></div>
+    <div class="modal-box">
+      <button class="modal-close" data-close aria-label="Đóng">×</button>
+      <div id="modalContent"></div>
+    </div>
+  </div>
+
+  <footer>Cambridge IELTS 10–16 • Tách đề & phân tích bằng OCR • Đăng tải bởi người sở hữu tài liệu</footer>
+  <script src="app.js"></script>
+</body>
+</html>
